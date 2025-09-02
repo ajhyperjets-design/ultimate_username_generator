@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>💀 Ultimate Username Generator 💀</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+        input {
+            padding: 12px;
+            font-size: 18px;
+            width: 300px;
+            border-radius: 6px;
+            border: none;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            background: #ff0066;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        button:hover { background: #ff3399; }
+        .username {
+            background: #222;
+            padding: 8px 12px;
+            margin: 4px;
+            border-radius: 6px;
+            display: inline-block;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .username:hover { background: #ff0066; }
+    </style>
+</head>
+<body>
+    <h1>💀 Ultimate Username Generator 💀</h1>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <br>
+    <button onclick="generateUsernames()">Generate 50+ Usernames</button>
+    <h2>Click a username to copy it!</h2>
+    <div id="results"></div>
+
+    <script>
+        const suffixes = ["_XD","_YT","_Gamer","_Legend","_Boss","_Epic","_420","_Pro","_OG","_Vibes","_X","_Master","_King","_Queen","_Wave","_Shadow","_Blaze","_Noodle","_Crazy"];
+        const emojis = ["🔥","💀","😎","✨","🌟","💜","⚡","🍕","🎮","🏀","👻","🐍","🩸","🎯","🪐"];
+        const words = ["Shadow","Blaze","Noodle","Vortex","Dragon","Ghost","Pixel","Nova","Chaos","Frost","Spike","Rogue","Titan","Stealth","Flame","Storm","Neo","Lunar","Phantom","Mystic"];
+
+        function getRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function generateUsernames() {
+            const name = document.getElementById("nameInput").value.trim();
+            const resultsDiv = document.getElementById("results");
+            resultsDiv.innerHTML = "";
+            if(name === "") {
+                alert("Type your name first!");
+                return;
+            }
+
+            for(let i = 0; i < 50; i++) {
+                let username = name;
+
+                // Randomly add words, suffixes, numbers, emojis
+                if(Math.random() > 0.4) username += getRandom(words);
+                if(Math.random() > 0.3) username += getRandom(suffixes);
+                if(Math.random() > 0.2) username += Math.floor(Math.random()*9999);
+                if(Math.random() > 0.5) username += getRandom(emojis);
+
+                resultsDiv.innerHTML += `<div class="username" onclick="copyUsername('${username}')">${username}</div>`;
+            }
+        }
+
+        function copyUsername(username) {
+            navigator.clipboard.writeText(username);
+            alert(`Copied: ${username}`);
+        }
+    </script>
+</body>
+</html>
